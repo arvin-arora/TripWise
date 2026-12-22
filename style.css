@@ -1,0 +1,303 @@
+/* 1. Colours used throughout the website */
+:root {
+  --background: #f3f6fb;
+  --surface: #ffffff;
+  --text: #19263b;
+  --muted: #53647a;
+  --border: #d8e0eb;
+  --primary: #2458d3;
+  --soft: #e8efff;
+  --danger: #b42318;
+}
+
+/* Dark mode colours */
+body.dark {
+  --background: #111827;
+  --surface: #1f2937;
+  --text: #f3f4f6;
+  --muted: #c4cedb;
+  --border: #405166;
+  --primary: #3569e5;
+  --soft: #293e5d;
+  --danger: #ffaaa1;
+  color-scheme: dark;
+}
+
+/* 2. Basic page styles */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+  background: var(--background);
+  color: var(--text);
+}
+[hidden] { display: none !important; }
+h1, h2, h3, p { margin: 0 0 12px; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.3rem; }
+h3 { font-size: 1.05rem; }
+a { color: var(--primary); }
+button, input, select, textarea { font: inherit; }
+button {
+  background: var(--primary);
+  color: white;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 10px 16px;
+  cursor: pointer;
+  min-height: 42px;
+}
+button:hover { filter: brightness(0.94); }
+button:disabled { opacity: 0.6; cursor: wait; }
+button.secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+button.danger { background: #b42318; }
+input, select, textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  background: var(--surface);
+  color: var(--text);
+}
+label { display: block; color: var(--muted); }
+label input, label select, label textarea { margin-top: 5px; }
+:focus-visible { outline: 3px solid #6c98ff; outline-offset: 2px; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* 3. Header, navigation and main layout */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.brand { font-size: 1.4rem; font-weight: bold; white-space: nowrap; }
+.search-box { display: flex; gap: 8px; align-items: center; }
+.header .search-box { flex: 1; max-width: 500px; margin: auto; }
+.shell {
+  display: flex;
+}
+.sidebar {
+  width: 210px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sidebar button {
+  text-align: left;
+  background: transparent;
+  color: var(--muted);
+}
+.sidebar button.active { background: var(--soft); color: var(--text); font-weight: bold; }
+main { flex: 1; min-width: 0; padding: 24px; }
+.page { max-width: 1250px; margin: auto; }
+.page-heading, .dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.eyebrow { color: var(--primary); font-size: 0.75rem; font-weight: bold; letter-spacing: 2px; }
+footer { padding: 16px; text-align: center; color: var(--muted); font-size: 0.85rem; }
+
+/* 4. Reusable cards and forms */
+.card, .city-hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.city-hero {
+  background: linear-gradient(120deg, #1747b3, #2184bf);
+  color: white;
+}
+.city-hero.weather-clear { background: #1767a3; }
+.city-hero.weather-cloud { background: #485d78; }
+.city-hero.weather-rain { background: #334d70; }
+.city-hero.weather-snow { background: #47677c; }
+.forecast-day.weather-clear { background: #e5f3ff; }
+.forecast-day.weather-cloud { background: #edf0f5; }
+.forecast-day.weather-rain { background: #e1eafa; }
+.forecast-day.weather-snow { background: #eaf7fa; }
+body.dark .forecast-day { background: var(--surface); }
+.city-hero p { color: #e5efff; }
+.two-columns, .cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.two-columns > * { flex: 1; min-width: 0; }
+.cards > * { flex: 1 1 260px; min-width: 0; }
+.two-columns > .card, .cards > .card { margin-bottom: 0; }
+.two-columns, .cards { margin-bottom: 16px; }
+.form { display: flex; flex-direction: column; gap: 12px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.muted, .message { color: var(--muted); }
+.message { margin-top: 12px; }
+.error { color: var(--danger); }
+.metrics, .forecast {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 4px 0 12px;
+}
+.metric, .forecast-day {
+  min-width: 105px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--soft);
+  color: var(--text);
+}
+.metric strong, .forecast-day strong { display: block; }
+.forecast-day { border: 1px solid var(--border); background: var(--surface); }
+.big-temp { font-size: 2.5rem; font-weight: bold; }
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.tag {
+  display: inline-block;
+  background: var(--soft);
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 0.85rem;
+}
+.activity-day { margin: 18px 0; }
+.activity-card { border-left: 4px solid var(--primary); }
+progress { width: 100%; height: 15px; }
+
+/* 5. Dialog and notification */
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #10182899;
+}
+.dialog-box {
+  width: min(560px, calc(100% - 24px));
+  max-height: 90dvh;
+  overflow: auto;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+#notice:not(:empty) {
+  position: fixed;
+  bottom: 14px;
+  right: 14px;
+  z-index: 5;
+  max-width: calc(100% - 28px);
+  padding: 12px 18px;
+  border-radius: 10px;
+  color: white;
+  background: #253651;
+}
+
+/* 6. Smaller screens */
+@media (max-width: 800px) {
+  .shell { display: block; }
+  .sidebar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    width: 100%;
+    flex-direction: row;
+    border-right: 0;
+    border-top: 1px solid var(--border);
+    padding: 8px;
+  }
+  .sidebar button { flex: 1; min-width: 0; text-align: center; padding: 8px 4px; font-size: 0.85rem; }
+  body { padding-bottom: 70px; }
+  .two-columns { flex-direction: column; }
+  #notice:not(:empty) { bottom: 75px; }
+  main { padding: 16px; }
+}
+@media (max-width: 600px) {
+  .header { flex-wrap: wrap; gap: 8px; padding: 10px 12px; }
+  .header .search-box { order: 3; flex-basis: 100%; max-width: none; }
+  #selected-city { order: 2; width: 100%; }
+  .two-columns { flex-direction: column; }
+  .card, .city-hero { padding: 14px; }
+  main { padding: 12px; }
+  h1 { font-size: 1.65rem; }
+  input, select, textarea { font-size: 16px; }
+  button { min-height: 44px; }
+}
+
+
+/* Keep the header controls usable on smaller screens. */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#selected-city, #loading-status { color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 1100px) {
+  .header { flex-wrap: wrap; }
+  .header .search-box { min-width: 180px; }
+  .header-actions { width: 100%; }
+}
+@media (max-width: 600px) {
+  .header .search-box { order: 3; flex-basis: 100%; }
+  .header-actions { order: 4; }
+}
+
+/* Print the current itinerary without the navigation and buttons. */
+@media print {
+  .header, .sidebar, footer, #notice, #dialog,
+  .page:not(#itinerary), #itinerary button, #itinerary > label,
+  #itinerary > .two-columns { display: none !important; }
+  .shell { display: block; }
+  main { padding: 0; }
+  body, body.dark {
+    --background: white;
+    --surface: white;
+    --text: black;
+    --muted: #333;
+    --border: #ccc;
+    color-scheme: light;
+    background: white;
+    color: black;
+    padding: 0;
+  }
+  .activity-card { break-inside: avoid; }
+}

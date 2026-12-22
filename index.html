@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TripWise - Travel Planner</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <button class="brand" data-page="dashboard">✈ TripWise</button>
+    <form id="header-search" class="search-box">
+      <label class="sr-only" for="city-search">Search cities</label>
+      <input id="city-search" type="search" placeholder="Search a city..." required minlength="2">
+      <button>Search</button>
+    </form>
+    <div class="header-actions">
+      <button class="secondary" data-page="trips">Saved trips</button>
+      <span id="selected-city">No destination selected</span>
+      <button class="secondary" data-action="refresh">Refresh</button>
+      <button class="secondary" id="theme-button" type="button">Dark mode</button>
+      <span id="loading-status" role="status" hidden>Loading...</span>
+    </div>
+  </header>
+
+  <div class="shell">
+    <nav class="sidebar" aria-label="Main navigation">
+      <button data-page="dashboard">Dashboard</button>
+      <button data-page="search">Search cities</button>
+      <button data-page="trips">Saved trips</button>
+      <button data-page="itinerary">Itinerary</button>
+    </nav>
+
+    <main id="main">
+      <!-- Dashboard shows the selected city, weather and budget. -->
+      <section id="dashboard" class="page">
+        <div class="page-heading">
+          <div><p class="eyebrow">TRIPWISE</p><h1>Dashboard</h1></div>
+        </div>
+        <div id="destination"></div>
+        <div id="forecast"></div>
+        <div class="two-columns">
+          <section class="card">
+            <h2>Currency converter</h2>
+            <form id="currency-form" class="form">
+              <label>Amount <input id="amount" type="number" min="0.01" step="any" value="50000" required></label>
+              <div class="two-columns">
+                <label>From <select id="currency-from" required></select></label>
+                <label>To <select id="currency-to" required></select></label>
+              </div>
+              <button>Convert</button>
+            </form>
+            <div id="currency-result" class="message" aria-live="polite">Enter an amount to convert.</div>
+          </section>
+          <section class="card">
+            <h2>Budget summary</h2>
+            <div id="budget-summary"></div>
+          </section>
+        </div>
+        <section class="card"><h2>Itinerary preview</h2><div id="preview"></div></section>
+      </section>
+
+      <!-- Search results are inserted here by JavaScript. -->
+      <section id="search" class="page" hidden>
+        <h1>Search cities</h1>
+        <form id="page-search" class="search-box">
+          <label class="sr-only" for="page-query">City name</label>
+          <input id="page-query" type="search" placeholder="For example, Paris" required minlength="2">
+          <button>Search</button>
+        </form>
+        <div id="search-results" aria-live="polite"></div>
+      </section>
+
+      <section id="trips" class="page" hidden>
+        <div class="page-heading"><h1>Saved trips</h1><button data-action="new-trip">New trip</button></div>
+        <div id="trip-list" class="cards"></div>
+      </section>
+
+      <section id="itinerary" class="page" hidden>
+        <div class="page-heading">
+          <h1>Itinerary</h1>
+          <div class="actions">
+            <button class="secondary" data-action="print-itinerary">Print itinerary</button>
+            <button data-action="new-activity">Add activity</button>
+          </div>
+        </div>
+        <p id="itinerary-trip-name"></p>
+        <label>Active trip <select id="trip-select"></select></label>
+        <div class="two-columns">
+          <label>Filter by date <input id="filter-date" type="date"></label>
+          <label>Filter by category <select id="filter-category"></select></label>
+        </div>
+        <div id="activity-list"></div>
+        <p id="activity-count" class="muted"></p>
+        <div id="itinerary-budget" class="card"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- The same form window is used for trips and activities. -->
+  <div id="dialog" class="dialog-overlay" hidden>
+    <section class="dialog-box" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <div class="dialog-heading"><h2 id="dialog-title"></h2><button id="close-dialog" class="secondary" type="button">Close</button></div>
+      <div id="dialog-content"></div>
+    </section>
+  </div>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <footer>TripWise · Weather by <a href="https://open-meteo.com/">Open-Meteo</a> · Rates by <a href="https://www.frankfurter.dev/">Frankfurter</a></footer>
+</body>
+</html>
